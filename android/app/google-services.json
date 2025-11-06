@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "80686832195",
+    "project_id": "adotaja-54358",
+    "storage_bucket": "adotaja-54358.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:80686832195:android:f2b832381fbf98e1f792f6",
+        "android_client_info": {
+          "package_name": "com.example.app_adotaja"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAq0cFjea0KHR5A3Ud4LhOBec42pGyYDHY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
