@@ -17,20 +17,32 @@ class _LoginViewState extends State<LoginView> {
   bool showPassword = false;
   bool loading = false;
 
-  void login() async {
+  /// Função de login no Firebase
+  Future<void> login() async {
+    if (emailController.text.trim().isEmpty ||
+        passwordController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Preencha todos os campos.')),
+      );
+      return;
+    }
+
     setState(() {
       loading = true;
     });
 
     try {
+      // Autentica o usuário com Firebase Auth
       UserCredential userCredential = await FirebaseAuth.instance
           .signInWithEmailAndPassword(
-            email: emailController.text.trim(),
-            password: passwordController.text.trim(),
-          );
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
 
-      // Se login der certo, navega para a HomeView
-      if (userCredential.user != null) {
+      final user = userCredential.user;
+
+      if (user != null) {
+        // Navega para a HomeView (sem precisar do userId)
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (_) => const HomeView()),
@@ -42,10 +54,16 @@ class _LoginViewState extends State<LoginView> {
         message = 'Usuário não encontrado.';
       } else if (e.code == 'wrong-password') {
         message = 'Senha incorreta.';
+      } else if (e.code == 'invalid-email') {
+        message = 'Formato de e-mail inválido.';
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message)),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Erro inesperado: $e')),
       );
     } finally {
       setState(() {
@@ -64,7 +82,11 @@ class _LoginViewState extends State<LoginView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Login', style: AppTextStyles.titulo, textAlign: TextAlign.center),
+              Text(
+                'Login',
+                style: AppTextStyles.titulo,
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 40),
 
               // Campo de Email
@@ -86,7 +108,9 @@ class _LoginViewState extends State<LoginView> {
                   labelText: 'Senha',
                   prefixIcon: const Icon(Icons.lock, color: AppColors.azulProfundo),
                   suffixIcon: IconButton(
-                    icon: Icon(showPassword ? Icons.visibility : Icons.visibility_off),
+                    icon: Icon(
+                      showPassword ? Icons.visibility : Icons.visibility_off,
+                    ),
                     onPressed: () {
                       setState(() {
                         showPassword = !showPassword;
@@ -99,15 +123,21 @@ class _LoginViewState extends State<LoginView> {
 
               // Botão de Login
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.laranjaVibrante,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
                 onPressed: loading ? null : login,
                 child: loading
                     ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text('Entrar'),
+                    : const Text(
+                        'Entrar',
+                        style: TextStyle(fontSize: 18, color: Colors.white),
+                      ),
               ),
-
               const SizedBox(height: 20),
 
-              // Botão para navegar para cadastro
+              // Botão para cadastro
               TextButton(
                 onPressed: () {
                   Navigator.push(
@@ -118,8 +148,9 @@ class _LoginViewState extends State<LoginView> {
                 child: const Text(
                   'Criar sua conta',
                   style: TextStyle(
-                    color: AppColors.laranjaVibrante,
+                    color: AppColors.azulProfundo,
                     fontWeight: FontWeight.bold,
+                    fontSize: 16,
                   ),
                 ),
               ),

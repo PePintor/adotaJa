@@ -83,4 +83,5 @@ class DefaultFirebaseOptions {
     authDomain: 'adotaja-54358.firebaseapp.com',
     storageBucket: 'adotaja-54358.firebasestorage.app',
   );
+
 }

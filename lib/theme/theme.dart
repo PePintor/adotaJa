@@ -6,6 +6,8 @@ class AppColors {
   static const amareloGema = Color(0xFFFFC300);
   static const azulProfundo = Color(0xFF1C3F5E);
   static const cremeClaro = Color(0xFFFFF9E6);
+
+  static Color? get cinzaClaro => null;
 }
 
 // Estilos de texto
